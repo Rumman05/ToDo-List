@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Todo Dashboard</title>
+<script defer src="main.js"></script></head>
+<body>
+    <div class="header">
+        <h1>Todo Dashboard</h1>
+        <p>Organize your tasks and projects</p>
+    </div>
+
+    <div class="container">
+        <div class="action-buttons">
+            <button id="add-btn">+ New Todo</button>
+            <button id="new-project">+ New Project</button>
+            
+            <div class="project-filter">
+                <label id="projectMainLabel" for="projectMain">Filter by Project:</label>
+                <select id="projectMain" name="mainProject">
+                    <option value="All">All Projects</option>
+                    <option value="General">General</option>
+                </select>
+                <button id="delete-project-btn" type="button">Delete Project</button>
+            </div>
+        </div>
+
+        <form id="todoForm">
+            <h3>Create New Todo</h3>
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="formName">Task Name</label>
+                    <input id="formName" type="text" name="name" placeholder="Enter task name" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="priority">Priority</label>
+                    <select id="priority" name="priority" required>
+                        <option value="" disabled selected>Select priority</option>
+                        <option value="high">High</option>
+                        <option value="medium">Medium</option>
+                        <option value="low">Low</option>
+                        <option value="free">Free</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="description">Description</label>
+                <textarea id="description" name="desc" placeholder="Describe the task" rows="3"></textarea>
+            </div>
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="dueDate">Due Date</label>
+                    <input id="dueDate" type="date" name="date">
+                </div>
+                
+                <div class="form-group">
+                    <label for="project">Project</label>
+                    <select id="project" name="project" required>
+                        <option value="General">General</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-buttons">
+                <input id="submit" type="submit" value="Create Todo">
+                <button id="formCancel" type="button">Cancel</button>
+            </div>
+        </form>
+
+        <form id="projectForm">
+            <h3>Create New Project</h3>
+            
+            <div class="form-group">
+                <label for="projectName">Project Name</label>
+                <input id="projectName" name="projectName" type="text" placeholder="Enter project name" required>
+            </div>
+
+            <div class="form-buttons">
+                <input id="projectSubmit" type="submit" value="Create Project">
+                <button id="projectCancel" type="button">Cancel</button>
+            </div>
+        </form>
+
+        <div class="todos-container" id="todosContainer">
+            <!-- Todo cards will be dynamically inserted here -->
+        </div>
+
+        <div class="empty-state" id="emptyState" style="display: none;">
+            <h3>No todos yet</h3>
+            <p>Create your first todo to get started!</p>
+        </div>
+    </div>
+</body>
+</html>
